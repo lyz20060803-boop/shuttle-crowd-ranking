@@ -50,7 +50,7 @@ or any library sorting function (`sorted()` is used only in the tests, to check 
 ## Demo
 
 <!-- Replace with your own screenshot(s) / GIF after deploying -->
-![Demo screenshot](screenshots/demo.png)
+![Demo screenshot](screenshots/demo.webp)
 
 ## Problem Breakdown & Computational Thinking
 
