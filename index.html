@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shuttle Stop Crowd Ranking - Merge Sort</title>
+    <script>
+      // Compatibility fix for Gradio-Lite (not part of the sorting project itself).
+      // Gradio-Lite 5.35 installs the newest versions of Gradio's dependencies, and some
+      // of today's versions (e.g. anyio 4.16) no longer work with its Python runtime.
+      // Before Gradio is installed, this pre-installs versions from mid-2025 that match it.
+      (function () {
+        var PINS = ["anyio==4.9.0", "huggingface_hub==0.33.1", "fastapi==0.115.12",
+                    "starlette==0.46.2", "httpx==0.28.1", "httpcore==1.0.9", "h11==0.16.0",
+                    "websockets==15.0.1", "fsspec==2025.5.1", "safehttpx==0.1.6",
+                    "groovy==0.1.2", "python-multipart==0.0.20", "aiofiles==24.1.0",
+                    "tomlkit==0.13.3"];
+        var prelude =
+          "var __imp = self.importScripts;" +
+          "self.importScripts = function () {" +
+          " __imp.apply(self, arguments);" +
+          " if (String(arguments[0]).indexOf('pyodide.js') >= 0 && !self.__pinned) {" +
+          "  self.__pinned = true; var orig = self.loadPyodide;" +
+          "  self.loadPyodide = async function (opts) {" +
+          "   var py = await orig(opts);" +
+          "   try { await py.loadPackage('micropip');" +
+          "     await py.pyimport('micropip').install.callKwargs(" + JSON.stringify(PINS) + ", {keep_going: true});" +
+          "   } catch (e) { console.error('Pre-install of pinned packages failed', e); }" +
+          "   return py; }; } };\n";
+        var OrigWorker = window.Worker;
+        var patched = false;
+        window.Worker = function (url, opts) {
+          var u = String(url);
+          if (!patched && u.indexOf("blob:") === 0 && !(opts && opts.type === "module")) {
+            var target = "https://cdn.jsdelivr.net/npm/@gradio/lite@5.35.0/dist/assets/webworker-BZwuutsT.js";
+            patched = true;
+            var blob = new Blob([prelude + 'importScripts("' + target + '");'], {type: "text/javascript"});
+            url = URL.createObjectURL(blob);
+          }
+          return new OrigWorker(url, opts);
+        };
+        window.Worker.prototype = OrigWorker.prototype;
+      })();
+    </script>
+    <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/@gradio/lite@5.35.0/dist/lite.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gradio/lite@5.35.0/dist/lite.css" />
+    <style>html, body { margin: 0; padding: 0; height: 100%; }</style>
+  </head>
+  <body>
+    <!-- Gradio-Lite runs the Python app in the browser. The code lives in app.py and sorting.py. -->
+    <gradio-lite>
+      <gradio-file name="app.py" url="app.py" entrypoint></gradio-file>
+      <gradio-file name="sorting.py" url="sorting.py"></gradio-file>
+    </gradio-lite>
+    <script>
+      // The worker cannot resolve relative URLs, so make the file URLs absolute.
+      document.querySelectorAll("gradio-file[url]").forEach(function (el) {
+        el.setAttribute("url", new URL(el.getAttribute("url"), location.href).href);
+      });
+    </script>
+  </body>
+</html>
