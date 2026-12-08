@@ -109,23 +109,27 @@ flowchart TD
 git clone https://github.com/lyz20060803-boop/shuttle-crowd-ranking.git
 cd shuttle-crowd-ranking
 pip install -r requirements.txt
-python app.py            # then open the link it prints, e.g. http://127.0.0.1:7860
+python app.py            # then open http://localhost:7860 in your browser
 python -m unittest -v    # run the tests
 ```
 
 Files: `app.py` (Gradio interface), `sorting.py` (Merge Sort, validation, drawing),
-`test_sorting.py` (tests), `requirements.txt`, `index.html` (Gradio-Lite page used on Hugging Face).
+`test_sorting.py` (tests), `requirements.txt`, `.python-version` (Python 3.12 for Render),
+`index.html` (Gradio-Lite page for the optional Hugging Face copy).
 Data is typed by the user or generated randomly in the app, so there is no data folder.
 
-## Hugging Face Link
+## Render Link
 
+**Live app:** https://shuttle-crowd-ranking.onrender.com
+
+Deployed as a free Render Web Service (Build Command `pip install -r requirements.txt`,
+Start Command `python app.py`). The app listens on `0.0.0.0` and the port Render gives in
+the `PORT` environment variable. The free instance sleeps when unused, so the first visit
+can take up to about a minute to wake up.
+
+Extra copy (optional): the same app also runs on Hugging Face as a free Static Space using
+[Gradio-Lite](https://www.gradio.app/guides/gradio-lite) (`index.html`):
 https://huggingface.co/spaces/Bryce278/shuttle-crowd-ranking
-
-Note on deployment: Hugging Face now requires a paid plan for server-side Gradio Spaces,
-so this Space is a free **Static** Space that runs the same Gradio app with
-[Gradio-Lite](https://www.gradio.app/guides/gradio-lite) (Gradio running in the browser
-through Pyodide). `index.html` loads `app.py` and `sorting.py` unchanged. The first load
-takes a little while because Python is downloaded into the browser.
 
 ## Testing
 
@@ -171,10 +175,11 @@ app's data flow worked, and to check that the implementation matched the intende
 and requirements. I ran the code locally myself, executed the test suite (`test_sorting.py`)
 and confirmed that all tests passed, and additionally tested the app with my own inputs to
 check the rankings against the expected results. With Claude's help, I deployed the app to
-Hugging Face (as a free Gradio-Lite Static Space) and GitHub; I created and logged in to both
+Render (as a free Web Service, following the course's Dec 2 deployment update), to GitHub, and
+to Hugging Face (as a free Gradio-Lite Static Space); I created and logged in to these
 accounts myself. When the deployment ran into errors (Gradio-Lite dependency versions, text
 colours in dark mode), Claude diagnosed and fixed them, and I tested the live running app to
 verify it produced the correct rankings end to end.
 
 Other sources: CISC 121 lecture notes (W10L1 Merge Sort; RecursiveSorts reading),
-Gradio and Gradio-Lite documentation, Hugging Face Spaces documentation.
+Gradio and Gradio-Lite documentation, Render and Hugging Face Spaces documentation.
