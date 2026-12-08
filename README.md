@@ -159,13 +159,22 @@ compares my Merge Sort's result with Python's `sorted()`.
 
 ## Author & AI Acknowledgment
 
-<!-- EDIT THIS SECTION SO IT IS TRUE FOR YOU -->
-Author: YOUR NAME, CISC 121 Section 002, Fall 2026.
+Author: 李昀泽 (NetID 25tn69), CISC 121 Section 002, Fall 2026.
 
-AI use (Level 4, allowed for the project): I used Claude (Anthropic) to help plan the app
-and to generate a first version of the code, tests and this README. I then
-[describe what you did yourself: read and traced the code, changed X, tested Y,
-took the screenshots, deployed the app]. I can explain how every part of the code works.
+AI use (Level 4, allowed for the project): I used Claude (Anthropic) as an AI assistant
+throughout this project. I chose the problem (Shuttle Stop Crowd Ranking), selected the
+algorithm (Merge Sort), and decided how the app should be deployed. Claude generated the
+initial drafts of the code (`app.py`, `sorting.py`), the tests (`test_sorting.py`), and this
+README. After that, I took full ownership of validating and running the project: I read
+through all the generated code line by line to understand how the merge sort logic and the
+app's data flow worked, and to check that the implementation matched the intended algorithm
+and requirements. I ran the code locally myself, executed the test suite (`test_sorting.py`)
+and confirmed that all tests passed, and additionally tested the app with my own inputs to
+check the rankings against the expected results. With Claude's help, I deployed the app to
+Hugging Face (as a free Gradio-Lite Static Space) and GitHub; I created and logged in to both
+accounts myself. When the deployment ran into errors (Gradio-Lite dependency versions, text
+colours in dark mode), Claude diagnosed and fixed them, and I tested the live running app to
+verify it produced the correct rankings end to end.
 
 Other sources: CISC 121 lecture notes (W10L1 Merge Sort; RecursiveSorts reading),
 Gradio and Gradio-Lite documentation, Hugging Face Spaces documentation.
