@@ -4,8 +4,10 @@ Gradio app that ranks campus shuttle stops by crowd size with Merge Sort
 and lets the user step through every split, comparison and merge.
 
 Run locally:   pip install -r requirements.txt  then  python app.py
-Online: runs in the browser with Gradio-Lite (see index.html).
+Online: deployed on Render (python app.py); a Gradio-Lite copy also runs on Hugging Face.
 """
+
+import os
 
 import gradio as gr
 
@@ -132,5 +134,7 @@ with gr.Blocks(title="Shuttle Stop Crowd Ranking") as demo:
                    inputs=[step_slider, frames_state],
                    outputs=[step_slider, step_view])
 
-# Gradio-Lite (used on Hugging Face) runs this file directly, so launch here.
-demo.launch()
+# Launch here (not under __main__) so Gradio-Lite on Hugging Face also runs it.
+# Render gives the port in the PORT environment variable; locally it is 7860.
+demo.launch(server_name="0.0.0.0",
+            server_port=int(os.environ.get("PORT", 7860)))
